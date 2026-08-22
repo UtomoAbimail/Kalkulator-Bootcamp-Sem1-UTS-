@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
 <style>
   :root{
     --paper:#E7EAE2;
@@ -19,8 +20,11 @@
     --mono:'IBM Plex Mono',ui-monospace,monospace;
     --body:'Inter',system-ui,sans-serif;
   }
+
   *{box-sizing:border-box}
+
   html,body{margin:0}
+
   body{
     background:var(--paper);
     color:var(--ink);
@@ -28,230 +32,613 @@
     -webkit-font-smoothing:antialiased;
     padding:28px 18px 60px;
   }
-  .wrap{max-width:560px;margin:0 auto}
+
+  .wrap{
+    max-width:560px;
+    margin:0 auto;
+  }
 
   .eyebrow{
-    font-family:var(--mono);font-size:11px;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--ink-soft);margin:0 0 10px;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 10px;
   }
-  h1{
-    font-family:var(--display);font-weight:700;font-size:clamp(28px,7vw,40px);
-    line-height:1.05;margin:0 0 10px;letter-spacing:-.02em;
-  }
-  .lede{margin:0 0 30px;color:var(--ink-soft);font-size:15px;line-height:1.55;max-width:44ch}
 
-  .group{margin-bottom:26px}
+  h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(28px,7vw,40px);
+    line-height:1.05;
+    margin:0 0 10px;
+    letter-spacing:-.02em;
+  }
+
+  .lede{
+    margin:0 0 30px;
+    color:var(--ink-soft);
+    font-size:15px;
+    line-height:1.55;
+    max-width:44ch;
+  }
+
+  .group{
+    margin-bottom:26px;
+  }
+
   .group-head{
-    display:flex;align-items:baseline;justify-content:space-between;
-    gap:12px;padding-bottom:8px;margin-bottom:12px;
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:12px;
+    padding-bottom:8px;
+    margin-bottom:12px;
     border-bottom:1px solid var(--line);
   }
+
   .group-head h2{
-    font-family:var(--display);font-weight:500;font-size:15px;margin:0;letter-spacing:.01em;
+    font-family:var(--display);
+    font-weight:500;
+    font-size:15px;
+    margin:0;
+    letter-spacing:.01em;
   }
-  .rate{font-family:var(--mono);font-size:12px;color:var(--ink-soft);white-space:nowrap}
+
+  .rate{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-soft);
+    white-space:nowrap;
+  }
 
   .pick{
-    width:100%;display:flex;align-items:center;gap:14px;
-    background:var(--card);border:1px solid var(--line);border-radius:2px;
-    padding:15px 16px;margin-bottom:8px;cursor:pointer;text-align:left;
-    font:inherit;color:inherit;transition:border-color .15s ease;
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:15px 16px;
+    margin-bottom:8px;
+    cursor:pointer;
+    text-align:left;
+    font:inherit;
+    color:inherit;
+    transition:border-color .15s ease;
   }
-  .pick:hover{border-color:var(--ink)}
-  .pick:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+  .pick:hover{
+    border-color:var(--ink);
+  }
+
+  .pick:focus-visible{
+    outline:3px solid var(--ink);
+    outline-offset:2px;
+  }
+
   .box{
-    flex:0 0 auto;width:20px;height:20px;border:1.5px solid var(--ink);border-radius:1px;
+    flex:0 0 auto;
+    width:20px;
+    height:20px;
+    border:1.5px solid var(--ink);
+    border-radius:1px;
     position:relative;
   }
-  .box::after{
-    content:"";position:absolute;inset:3px;background:var(--ink);
-    transform:scale(0);transition:transform .16s cubic-bezier(.3,1.4,.5,1);
-  }
-  .pick[aria-pressed="true"] .box::after{transform:scale(1)}
 
-  .pick-name{position:relative;font-family:var(--display);font-weight:500;font-size:16.5px;z-index:1;line-height:1.25}
+  .box::after{
+    content:"";
+    position:absolute;
+    inset:3px;
+    background:var(--ink);
+    transform:scale(0);
+    transition:transform .16s cubic-bezier(.3,1.4,.5,1);
+  }
+
+  .pick[aria-pressed="true"] .box::after{
+    transform:scale(1);
+  }
+
+  .pick-name{
+    position:relative;
+    font-family:var(--display);
+    font-weight:500;
+    font-size:16.5px;
+    z-index:1;
+    line-height:1.25;
+  }
+
   .pick-name::before{
-    content:"";position:absolute;left:-4px;right:-6px;top:12%;bottom:4%;
-    background:var(--mark);z-index:-1;transform:scaleX(0);transform-origin:left;
+    content:"";
+    position:absolute;
+    left:-4px;
+    right:-6px;
+    top:12%;
+    bottom:4%;
+    background:var(--mark);
+    z-index:-1;
+    transform:scaleX(0);
+    transform-origin:left;
     transition:transform .22s cubic-bezier(.4,0,.2,1);
   }
-  .pick[aria-pressed="true"] .pick-name::before{transform:scaleX(1)}
-  .pick-note{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--ink-soft);white-space:nowrap}
 
-  .slip{
-    background:var(--card);border:1px solid var(--line);border-radius:2px;
+  .pick[aria-pressed="true"] .pick-name::before{
+    transform:scaleX(1);
+  }
+
+  .pick-note{
+    margin-left:auto;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-soft);
+    white-space:nowrap;
+  }
+
+  .slip{margin-top:26px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:2px;
     padding:18px 16px 16px;
   }
+
   .slip-title{
-    font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--ink-soft);margin:0 0 14px;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 14px;
   }
+
   .line{
-    display:flex;justify-content:space-between;gap:14px;
-    font-family:var(--mono);font-size:13px;padding:5px 0;
+    display:flex;
+    justify-content:space-between;
+    gap:14px;
+    font-family:var(--mono);
+    font-size:13px;
+    padding:5px 0;
   }
-  .line span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
-  .empty{color:var(--ink-soft);font-size:14px;font-family:var(--body);padding:2px 0 6px;margin:0}
-  .rule{border:0;border-top:1px dashed var(--line);margin:10px 0}
+
+  .line span:last-child{
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+
+  .empty{
+    color:var(--ink-soft);
+    font-size:14px;
+    font-family:var(--body);
+    padding:2px 0 6px;
+    margin:0;
+  }
+
+  .rule{
+    border:0;
+    border-top:1px dashed var(--line);
+    margin:10px 0;
+  }
+
   .total{
-    display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:14px;
     padding-top:4px;
   }
-  .total span:first-child{font-family:var(--display);font-weight:500;font-size:15px}
+
+  .total span:first-child{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:15px;
+  }
+
   .total span:last-child{
-    font-family:var(--display);font-weight:700;font-size:clamp(26px,7vw,32px);
-    letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(26px,7vw,32px);
+    letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;
   }
 
   .copy{
-    width:100%;margin-top:12px;padding:14px;background:var(--ink);color:#fff;
-    border:0;border-radius:2px;font-family:var(--display);font-weight:500;font-size:15px;
-    cursor:pointer;transition:opacity .15s ease;
+    width:100%;
+    margin-top:12px;
+    padding:14px;
+    background:var(--ink);
+    color:#fff;
+    border:0;
+    border-radius:2px;
+    font-family:var(--display);
+    font-weight:500;
+    font-size:15px;
+    cursor:pointer;
+    transition:opacity .15s ease;
   }
-  .copy:hover{opacity:.88}
-  .copy:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  .copy:hover{
+    opacity:.88;
+  }
+
+  .copy:focus-visible{
+    outline:3px solid var(--ink);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{
+      transition:none!important;
+    }
+  }
 </style>
+<base target="_blank">
 </head>
+
 <body>
+
 <div class="wrap">
 
   <p class="eyebrow">Bootcamp &middot; Rincian biaya</p>
-  <h1>Hitung biaya bootcamp kamu</h1>
-  <p class="lede">Silakan pilih mata kuliah Anda.</p>
 
+  <h1>Hitung biaya bootcamp kamu</h1>
+
+  <p class="lede">
+    Silakan pilih mata kuliah Anda.
+  </p>
+
+
+  <!-- MATKUL S++ -->
   <div class="group">
+
     <div class="group-head">
-      <h2>Matkul S++</h2>
+      <h2>Matkul</h2>
       <span class="rate">Rp150.000 / matkul</span>
     </div>
-    <button class="pick" type="button" aria-pressed="false" data-tier="s" data-name="Algorithm and Programming">
+
+    <button
+      class="pick"
+      type="button"
+      aria-pressed="false"
+      data-tier="s"
+      data-name="Algorithm and Programming"
+    >
       <span class="box" aria-hidden="true"></span>
       <span class="pick-name">Algorithm and Programming</span>
-      <span class="pick-note">S++</span>
     </button>
-    <button class="pick" type="button" aria-pressed="false" data-tier="s" data-name="Calculus">
+
+    <button
+      class="pick"
+      type="button"
+      aria-pressed="false"
+      data-tier="s"
+      data-name="Calculus"
+    >
       <span class="box" aria-hidden="true"></span>
       <span class="pick-name">Calculus</span>
-      <span class="pick-note">S++</span>
     </button>
-  </div>
 
-  <div class="group">
-    <div class="group-head">
-      <h2>Matkul S+</h2>
-      <span class="rate">Rp150.000 / matkul</span>
-    </div>
-    <button class="pick" type="button" aria-pressed="false" data-tier="a" data-name="Intro to Data Science">
+    <button
+      class="pick"
+      type="button"
+      aria-pressed="false"
+      data-tier="a"
+      data-name="Intro to Data Science"
+    >
       <span class="box" aria-hidden="true"></span>
       <span class="pick-name">Intro to Data Science</span>
     </button>
-    <button class="pick" type="button" aria-pressed="false" data-tier="a" data-name="Discrete Math">
+
+    <button
+      class="pick"
+      type="button"
+      aria-pressed="false"
+      data-tier="a"
+      data-name="Discrete Math"
+    >
       <span class="box" aria-hidden="true"></span>
       <span class="pick-name">Discrete Math</span>
     </button>
-    <button class="pick" type="button" aria-pressed="false" data-tier="a" data-name="Artificial Intelligence">
+
+    <button
+      class="pick"
+      type="button"
+      aria-pressed="false"
+      data-tier="a"
+      data-name="Artificial Intelligence"
+    >
       <span class="box" aria-hidden="true"></span>
       <span class="pick-name">Artificial Intelligence</span>
     </button>
-    <button class="pick" type="button" aria-pressed="false" data-tier="a" data-name="Linear Algebra">
+
+    <button
+      class="pick"
+      type="button"
+      aria-pressed="false"
+      data-tier="a"
+      data-name="Linear Algebra"
+    >
       <span class="box" aria-hidden="true"></span>
       <span class="pick-name">Linear Algebra</span>
     </button>
-    <button class="pick" type="button" aria-pressed="false" data-tier="a" data-name="Program Design Method">
+
+    <button
+      class="pick"
+      type="button"
+      aria-pressed="false"
+      data-tier="a"
+      data-name="Program Design Method"
+    >
       <span class="box" aria-hidden="true"></span>
       <span class="pick-name">Program Design Method</span>
     </button>
-    <button class="pick" type="button" aria-pressed="false" data-tier="a" data-name="Basic Statistic">
+
+    <button
+      class="pick"
+      type="button"
+      aria-pressed="false"
+      data-tier="a"
+      data-name="Basic Statistic"
+    >
       <span class="box" aria-hidden="true"></span>
       <span class="pick-name">Basic Statistic</span>
     </button>
-  </div>
 
+
+  <!-- RINCIAN -->
   <div class="slip">
+
     <p class="slip-title">Rincian</p>
-    <div id="lines"><p class="empty">Belum ada matkul yang dipilih.</p></div>
+
+    <div id="lines">
+      <p class="empty">Belum ada matkul yang dipilih.</p>
+    </div>
+
     <hr class="rule">
-    <div class="total"><span>Total</span><span id="total">Rp0</span></div>
-    <button class="copy" type="button" id="copy">Salin rincian</button>
+
+    <div class="total">
+      <span>Total</span>
+      <span id="total">Rp0</span>
+    </div>
+
+    <button
+      class="copy"
+      type="button"
+      id="copy"
+    >
+      Salin rincian
+    </button>
+
   </div>
 
 </div>
 
+
 <script>
 (function(){
+
   var PRICE = 150000;
 
-  var picks = Array.prototype.slice.call(document.querySelectorAll('.pick'));
+  var picks = Array.prototype.slice.call(
+    document.querySelectorAll('.pick')
+  );
+
   var linesEl = document.getElementById('lines');
+
   var totalEl = document.getElementById('total');
+
   var copyBtn = document.getElementById('copy');
 
-  function rp(n){ return 'Rp' + n.toLocaleString('id-ID'); }
+
+  function rp(n){
+    return 'Rp' + n.toLocaleString('id-ID');
+  }
+
 
   function chosen(tier){
-    return picks.filter(function(p){
-      return p.getAttribute('aria-pressed') === 'true' && p.dataset.tier === tier;
-    }).map(function(p){ return p.dataset.name; });
+
+    return picks
+      .filter(function(p){
+
+        return (
+          p.getAttribute('aria-pressed') === 'true' &&
+          p.dataset.tier === tier
+        );
+
+      })
+      .map(function(p){
+
+        return p.dataset.name;
+
+      });
+
   }
+
 
   function addLine(label, value){
+
     var d = document.createElement('div');
+
     d.className = 'line';
-    var l = document.createElement('span'); l.textContent = label;
-    var v = document.createElement('span'); v.textContent = value;
-    d.appendChild(l); d.appendChild(v);
+
+
+    var l = document.createElement('span');
+
+    l.textContent = label;
+
+
+    var v = document.createElement('span');
+
+    v.textContent = value;
+
+
+    d.appendChild(l);
+
+    d.appendChild(v);
+
     linesEl.appendChild(d);
+
   }
+
 
   function render(){
-    var sNames = chosen('s'), aNames = chosen('a');
+
+    var sNames = chosen('s');
+
+    var aNames = chosen('a');
+
     var count = sNames.length + aNames.length;
+
     var total = count * PRICE;
 
+
     linesEl.innerHTML = '';
-    if (count === 0){
-      linesEl.innerHTML = '<p class="empty">Belum ada matkul yang dipilih.</p>';
-    } else {
-      sNames.forEach(function(n){ addLine(n + '  [S++]', rp(PRICE)); });
-      aNames.forEach(function(n){ addLine(n, rp(PRICE)); });
+
+
+    if(count === 0){
+
+      linesEl.innerHTML =
+        '<p class="empty">Belum ada matkul yang dipilih.</p>';
+
+    }else{
+
+      sNames.forEach(function(n){
+
+        addLine(
+          n,
+          rp(PRICE)
+        );
+
+      });
+
+
+      aNames.forEach(function(n){
+
+        addLine(
+          n,
+          rp(PRICE)
+        );
+
+      });
+
     }
+
+
     totalEl.textContent = rp(total);
+
   }
 
+
   picks.forEach(function(p){
+
     p.addEventListener('click', function(){
-      p.setAttribute('aria-pressed', p.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+
+      p.setAttribute(
+        'aria-pressed',
+        p.getAttribute('aria-pressed') === 'true'
+          ? 'false'
+          : 'true'
+      );
+
       render();
+
     });
+
   });
+
 
   copyBtn.addEventListener('click', function(){
+
     var all = chosen('s').concat(chosen('a'));
-    var txt = 'Bootcamp \u2014 rincian biaya\n';
-    txt += all.length ? all.map(function(n){ return '\u00b7 ' + n; }).join('\n') + '\n'
-                      : '\u00b7 Belum ada matkul dipilih\n';
+
+
+    var txt =
+      'Bootcamp — rincian biaya\n';
+
+
+    txt += all.length
+
+      ? all.map(function(n){
+
+          return '· ' + n;
+
+        }).join('\n') + '\n'
+
+      : '· Belum ada matkul dipilih\n';
+
+
     txt += 'Total: ' + totalEl.textContent;
 
+
     var done = function(){
+
       copyBtn.textContent = 'Tersalin';
-      setTimeout(function(){ copyBtn.textContent = 'Salin rincian'; }, 1600);
+
+      setTimeout(function(){
+
+        copyBtn.textContent = 'Salin rincian';
+
+      }, 1600);
+
     };
+
+
     function fallback(){
+
       var ta = document.createElement('textarea');
-      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); }
-      catch(e){ copyBtn.textContent = 'Salin manual dari layar'; }
+
+      ta.value = txt;
+
+      ta.style.position = 'fixed';
+
+      ta.style.opacity = '0';
+
+      document.body.appendChild(ta);
+
+      ta.select();
+
+
+      try{
+
+        document.execCommand('copy');
+
+        done();
+
+      }catch(e){
+
+        copyBtn.textContent =
+          'Salin manual dari layar';
+
+      }
+
+
       document.body.removeChild(ta);
+
     }
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(txt).then(done, fallback);
-    } else { fallback(); }
+
+
+    if(
+      navigator.clipboard &&
+      navigator.clipboard.writeText
+    ){
+
+      navigator.clipboard
+        .writeText(txt)
+        .then(done, fallback);
+
+    }else{
+
+      fallback();
+
+    }
+
   });
 
+
   render();
+
 })();
 </script>
+
 </body>
 </html>
