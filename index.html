@@ -15,7 +15,6 @@
     --ink-soft:#5C6779;
     --line:#CDD3C7;
     --mark:#F3E259;
-    --save:#2E6B4F;
     --display:'Space Grotesk',system-ui,sans-serif;
     --mono:'IBM Plex Mono',ui-monospace,monospace;
     --body:'Inter',system-ui,sans-serif;
@@ -92,7 +91,6 @@
     font-family:var(--mono);font-size:13px;padding:5px 0;
   }
   .line span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
-  .line.disc{color:var(--save)}
   .empty{color:var(--ink-soft);font-size:14px;font-family:var(--body);padding:2px 0 6px;margin:0}
   .rule{border:0;border-top:1px dashed var(--line);margin:10px 0}
   .total{
@@ -104,11 +102,6 @@
     font-family:var(--display);font-weight:700;font-size:clamp(26px,7vw,32px);
     letter-spacing:-.02em;font-variant-numeric:tabular-nums;
   }
-  .saved{
-    display:inline-block;margin-top:12px;background:var(--mark);
-    font-family:var(--mono);font-size:12px;padding:5px 9px;
-  }
-  .saved[hidden]{display:none}
 
   .copy{
     width:100%;margin-top:12px;padding:14px;background:var(--ink);color:#fff;
@@ -117,22 +110,6 @@
   }
   .copy:hover{opacity:.88}
   .copy:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-
-  .fineprint{
-    background:var(--card);border:1px solid var(--line);border-left:3px solid var(--mark);
-    border-radius:2px;padding:16px 16px 14px;margin:0 0 30px;
-  }
-  .fp-title{
-    font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--ink-soft);margin:0 0 12px;
-  }
-  .fp-row{
-    display:flex;justify-content:space-between;align-items:baseline;gap:14px;
-    padding:6px 0;border-bottom:1px dashed var(--line);
-  }
-  .fp-row span{font-size:14.5px;color:var(--ink)}
-  .fp-row b{font-family:var(--mono);font-weight:600;font-size:14.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .fp-note{margin:12px 0 0;font-size:13px;line-height:1.55;color:var(--ink-soft)}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -141,20 +118,12 @@
 
   <p class="eyebrow">Bootcamp &middot; Rincian biaya</p>
   <h1>Hitung biaya bootcamp kamu</h1>
-  <p class="lede">Pilih mata kuliah yang mau kamu ambil. Harga paket langsung kepakai otomatis.</p>
-
-  <div class="fineprint">
-    <p class="fp-title">Harga paket &mdash; ambil 2 matkul</p>
-    <div class="fp-row"><span>S++ &amp; S++</span><b>Rp360.000</b></div>
-    <div class="fp-row"><span>S++ &amp; reguler</span><b>Rp350.000</b></div>
-    <div class="fp-row"><span>Reguler &amp; reguler</span><b>Rp335.000</b></div>
-    <p class="fp-note">Ambil 3 matkul atau lebih? Paket terbaik dihitung duluan, sisanya harga satuan.</p>
-  </div>
+  <p class="lede">Silakan pilih mata kuliah Anda.</p>
 
   <div class="group">
     <div class="group-head">
       <h2>Matkul S++</h2>
-      <span class="rate">Rp200.000 / matkul</span>
+      <span class="rate">Rp150.000 / matkul</span>
     </div>
     <button class="pick" type="button" aria-pressed="false" data-tier="s" data-name="Algorithm and Programming">
       <span class="box" aria-hidden="true"></span>
@@ -171,7 +140,7 @@
   <div class="group">
     <div class="group-head">
       <h2>Matkul reguler</h2>
-      <span class="rate">Rp180.000 / matkul</span>
+      <span class="rate">Rp150.000 / matkul</span>
     </div>
     <button class="pick" type="button" aria-pressed="false" data-tier="a" data-name="Intro to Data Science">
       <span class="box" aria-hidden="true"></span>
@@ -204,7 +173,6 @@
     <div id="lines"><p class="empty">Belum ada matkul yang dipilih.</p></div>
     <hr class="rule">
     <div class="total"><span>Total</span><span id="total">Rp0</span></div>
-    <span class="saved" id="saved" hidden></span>
     <button class="copy" type="button" id="copy">Salin rincian</button>
   </div>
 
@@ -212,31 +180,14 @@
 
 <script>
 (function(){
-  var S = 200000, A = 180000;
-  var PAIR = { ss: 360000, sa: 350000, aa: 335000 };
-  var SAVE = { ss: 2*S - PAIR.ss, sa: S + A - PAIR.sa, aa: 2*A - PAIR.aa };
+  var PRICE = 150000;
 
   var picks = Array.prototype.slice.call(document.querySelectorAll('.pick'));
   var linesEl = document.getElementById('lines');
   var totalEl = document.getElementById('total');
-  var savedEl = document.getElementById('saved');
   var copyBtn = document.getElementById('copy');
 
   function rp(n){ return 'Rp' + n.toLocaleString('id-ID'); }
-
-  function bestDiscount(s, a){
-    var best = 0;
-    for (var i = 0; i * 2 <= s; i++){
-      var sLeft = s - i * 2;
-      var maxJ = Math.min(sLeft, a);
-      for (var j = 0; j <= maxJ; j++){
-        var k = Math.floor((a - j) / 2);
-        var d = i * SAVE.ss + j * SAVE.sa + k * SAVE.aa;
-        if (d > best) best = d;
-      }
-    }
-    return best;
-  }
 
   function chosen(tier){
     return picks.filter(function(p){
@@ -244,9 +195,9 @@
     }).map(function(p){ return p.dataset.name; });
   }
 
-  function addLine(label, value, isDisc){
+  function addLine(label, value){
     var d = document.createElement('div');
-    d.className = 'line' + (isDisc ? ' disc' : '');
+    d.className = 'line';
     var l = document.createElement('span'); l.textContent = label;
     var v = document.createElement('span'); v.textContent = value;
     d.appendChild(l); d.appendChild(v);
@@ -255,21 +206,17 @@
 
   function render(){
     var sNames = chosen('s'), aNames = chosen('a');
-    var s = sNames.length, a = aNames.length;
-    var disc = bestDiscount(s, a);
-    var total = s * S + a * A - disc;
+    var count = sNames.length + aNames.length;
+    var total = count * PRICE;
 
     linesEl.innerHTML = '';
-    if (s + a === 0){
+    if (count === 0){
       linesEl.innerHTML = '<p class="empty">Belum ada matkul yang dipilih.</p>';
     } else {
-      sNames.forEach(function(n){ addLine(n + '  [S++]', rp(S)); });
-      aNames.forEach(function(n){ addLine(n, rp(A)); });
-      if (disc) addLine('Diskon paket', '\u2212' + rp(disc), true);
+      sNames.forEach(function(n){ addLine(n + '  [S++]', rp(PRICE)); });
+      aNames.forEach(function(n){ addLine(n, rp(PRICE)); });
     }
     totalEl.textContent = rp(total);
-    savedEl.hidden = !disc;
-    if (disc) savedEl.textContent = 'Kamu hemat ' + rp(disc);
   }
 
   picks.forEach(function(p){
